@@ -15,11 +15,14 @@ export interface AgentConversation {
   updated: string
 }
 
+export type AgentChatMode = 'chat' | 'framework'
+
 export const agentChatService = {
   async sendMessageStream(
     message: string,
     conversationId: string | null,
     handlers: StreamAgentChatHandlers = {},
+    mode: AgentChatMode = 'chat',
   ): Promise<StreamAgentChatResult> {
     const url = `${import.meta.env.VITE_POCKETBASE_URL}/backend/v1/agent/chat`
     const res = await fetch(url, {
@@ -32,6 +35,7 @@ export const agentChatService = {
         message,
         conversation_id: conversationId,
         stream: true,
+        mode,
       }),
       signal: handlers.signal,
     })
@@ -39,7 +43,11 @@ export const agentChatService = {
     return await streamAgentChat(res, handlers)
   },
 
-  async sendMessageSync(message: string, conversationId: string | null) {
+  async sendMessageSync(
+    message: string,
+    conversationId: string | null,
+    mode: AgentChatMode = 'chat',
+  ) {
     const url = `${import.meta.env.VITE_POCKETBASE_URL}/backend/v1/agent/chat`
     const res = await fetch(url, {
       method: 'POST',
@@ -51,6 +59,7 @@ export const agentChatService = {
         message,
         conversation_id: conversationId,
         stream: false,
+        mode,
       }),
     })
 

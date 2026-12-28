@@ -10,6 +10,7 @@ import {
   CheckSquare,
   BarChart3,
   Bot,
+  Wand2,
   LogOut,
   LogIn,
   Menu,
@@ -43,6 +44,7 @@ export default function Layout() {
     { to: '/casos-ativos', label: 'Casos REA', icon: FolderKanban },
     { to: '/dashboard', label: 'Dashboard', icon: BarChart3 },
     { to: '/chat-agente', label: 'Agente TESS', icon: Bot, badge: 'IA' },
+    { to: '/frameworks', label: 'Frameworks', icon: Wand2 },
   ]
 
   return (

@@ -15,6 +15,7 @@ import ActiveCases from './pages/ActiveCases'
 import CaseDetail from './pages/CaseDetail'
 import Dashboard from './pages/Dashboard'
 import AgentChat from './pages/AgentChat'
+import Frameworks from './pages/Frameworks'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 
@@ -63,6 +64,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <AgentChat />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/frameworks"
+              element={
+                <ProtectedRoute>
+                  <Frameworks />
                 </ProtectedRoute>
               }
             />

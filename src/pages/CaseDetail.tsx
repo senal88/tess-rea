@@ -56,6 +56,9 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { Wand2 } from 'lucide-react'
+import { CaseFrameworks } from '@/components/CaseFrameworks'
+import type { FrameworkRecord } from '@/services/frameworks'
 
 export default function CaseDetail() {
   const { id } = useParams<{ id: string }>()
@@ -65,6 +68,7 @@ export default function CaseDetail() {
   const [evidences, setEvidences] = useState<EvidenceRecord[]>([])
   const [gates, setGates] = useState<GateRecord[]>([])
   const [references, setReferences] = useState<CaseReferenceRecord[]>([])
+  const [frameworks, setFrameworks] = useState<FrameworkRecord[]>([])
   const [loading, setLoading] = useState(true)
 
   // Dialogs
@@ -368,7 +372,7 @@ export default function CaseDetail() {
 
       {/* Tabs: Evidências, Gates W/F, e URLs de Referência */}
       <Tabs defaultValue="evidencias" className="w-full space-y-6">
-        <TabsList className="grid grid-cols-3 w-full max-w-xl">
+        <TabsList className="grid grid-cols-4 w-full max-w-2xl">
           <TabsTrigger value="evidencias" className="text-xs sm:text-sm flex items-center gap-1.5">
             <FileText className="h-4 w-4" />
             <span>Evidências ({evidences.length})</span>
@@ -383,7 +387,16 @@ export default function CaseDetail() {
             <LinkIcon className="h-4 w-4" />
             <span>URLs de Ref. ({references.length})</span>
           </TabsTrigger>
+          <TabsTrigger value="frameworks" className="text-xs sm:text-sm flex items-center gap-1.5">
+            <Wand2 className="h-4 w-4" />
+            <span>Frameworks ({frameworks.length})</span>
+          </TabsTrigger>
         </TabsList>
+
+        {/* ABA 4: FRAMEWORKS GERADOS PELO AGENTE */}
+        <TabsContent value="frameworks" className="space-y-4">
+          <CaseFrameworks caseId={id!} onCountChange={setFrameworks} />
+        </TabsContent>
 
         {/* ABA 1: EVIDÊNCIAS E EVENTOS */}
         <TabsContent value="evidencias" className="space-y-4">

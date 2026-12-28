@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:38:31.848Z",
+  "generatedAt": "2026-12-28T13:45:29.475Z",
   "collections": [
     {
       "name": "users",
@@ -29,19 +29,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": [
@@ -77,12 +72,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "web",
-            "binario",
-            "dados",
-            "offline"
-          ]
+          "selectValues": ["web", "binario", "dados", "offline"]
         },
         {
           "name": "description",
@@ -101,12 +91,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "ativo",
-            "em_revisao",
-            "concluido",
-            "planejado"
-          ]
+          "selectValues": ["ativo", "em_revisao", "concluido", "planejado"]
         },
         {
           "name": "rule",
@@ -125,24 +110,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_use_cases_code ON use_cases (code)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_use_cases_code ON use_cases (code)"]
     },
     {
       "name": "cases",
@@ -166,14 +144,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "web",
-            "binario",
-            "dados",
-            "mobile",
-            "api",
-            "offline"
-          ]
+          "selectValues": ["web", "binario", "dados", "mobile", "api", "offline"]
         },
         {
           "name": "modality",
@@ -232,24 +203,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_cases_slug ON cases (slug)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_cases_slug ON cases (slug)"]
     },
     {
       "name": "evidences",
@@ -304,19 +268,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": []
@@ -344,10 +303,7 @@
           "type": "select",
           "required": true,
           "system": false,
-          "selectValues": [
-            "W",
-            "F"
-          ]
+          "selectValues": ["W", "F"]
         },
         {
           "name": "gate_code",
@@ -396,19 +352,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": []
@@ -470,19 +421,14 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": []
@@ -552,22 +498,102 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
       "indexes": []
+    },
+    {
+      "name": "frameworks",
+      "type": "base",
+      "apiRules": {
+        "list": "@request.auth.id != ''",
+        "view": "@request.auth.id != ''",
+        "create": "@request.auth.id != ''",
+        "update": "@request.auth.id != ''",
+        "delete": "@request.auth.id != ''"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "system": false
+        },
+        {
+          "name": "target_type",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": ["web", "binario", "dados", "mobile", "api", "offline"]
+        },
+        {
+          "name": "modality",
+          "type": "select",
+          "required": false,
+          "system": false,
+          "selectValues": [
+            "reconstrucao_limpa",
+            "extensao_compativel",
+            "auditoria_seguranca",
+            "migracao_legado"
+          ]
+        },
+        {
+          "name": "trigger",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "objective",
+          "type": "text",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "content",
+          "type": "editor",
+          "required": false,
+          "system": false
+        },
+        {
+          "name": "case_id",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "cases"
+        },
+        {
+          "name": "created_by",
+          "type": "relation",
+          "required": false,
+          "system": false,
+          "collectionRef": "users"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate"]
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "required": false,
+          "system": false,
+          "autodateTriggers": ["onCreate", "onUpdate"]
+        }
+      ],
+      "indexes": ["CREATE INDEX idx_frameworks_case ON frameworks (case_id, created DESC)"]
     }
   ]
 }
